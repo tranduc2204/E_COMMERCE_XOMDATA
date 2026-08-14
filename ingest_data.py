@@ -1,10 +1,15 @@
+import os
+
 import dlt
 from dlt.sources.sql_database import sql_table
 from dlt.sources.credentials import ConnectionStringCredentials
+from dotenv import load_dotenv
+
 
 def load_tables():
     credentials = ConnectionStringCredentials(
         "mssql+pymssql://trandc3015:YWrDSI#i3XE58o@45.124.94.158:1433/xomdata_dataset"
+        #f"{os.getenv('drivername')}://{os.getenv('username')}:{os.getenv('password')}@{os.getenv('host')}:{os.getenv('port')}/{os.getenv('database')}"
     )
 
     tables = [
