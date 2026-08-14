@@ -7,9 +7,9 @@ from dotenv import load_dotenv
 
 
 def load_tables():
+    load_dotenv()
     credentials = ConnectionStringCredentials(
-        "mssql+pymssql://trandc3015:YWrDSI#i3XE58o@45.124.94.158:1433/xomdata_dataset"
-        #f"{os.getenv('drivername')}://{os.getenv('username')}:{os.getenv('password')}@{os.getenv('host')}:{os.getenv('port')}/{os.getenv('database')}"
+        f"{os.getenv('drivername')}://{os.getenv('username')}:{os.getenv('password')}@{os.getenv('host')}:{os.getenv('port')}/{os.getenv('database')}"
     )
 
     tables = [
@@ -25,7 +25,7 @@ def load_tables():
         dataset_name="sqlserver_data"
     )
 
-    load_info = pipeline.run(tables)
+    load_info = pipeline.run(tables, write_disposition="replace")
     print(load_info)
 
 if __name__ == '__main__':
