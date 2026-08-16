@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: e_commerce 
+    description: "Source data from SQL Server"
+    schema: sqlserver_data 
+    tables:
+      - name: product
+        description: "Products table from SQL Server"
+      - name: customer
+        description: "Customers table from SQL Server"
+      - name: ecom_sales
+        description: "ecom_sales table from SQL Server"
+      - name: region
+        description: "Region table from SQL Server"
+
+

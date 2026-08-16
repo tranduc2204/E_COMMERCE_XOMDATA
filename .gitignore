@@ -15,6 +15,7 @@ secrets.toml
 # Git repository
 .git/
 
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -204,3 +205,9 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+
+sqlserver_to_duckdb.duckdb
+
+
+venv_xomdata/

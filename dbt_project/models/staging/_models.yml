@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_customer
+    description: "Staging model for customer data"
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer"
+        tests:
+          - unique
+          - not_null
+  - name: stg_product
+    description: "Staging model for product data"
+    columns:
+      - name: product_code
+        description: "Unique identifier for each product"     
+        tests:
+          - unique
+          - not_null
+  - name: stg_order
+    description: "Staging model for order data"
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order"
+        tests:
+          - unique
+          - not_null
+  - name: stg_region
+    description: "Staging model for region data"
+    columns:
+      - name: region_code
+        description: "Unique identifier for each region"
+        tests:
+          - unique
+          - not_null
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
