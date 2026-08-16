@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-select *
-from {{ ref('stg_customer') }}  
-=======
 
 
 select 
@@ -20,4 +16,3 @@ select
     _dlt_id
 from {{ source('e_commerce', 'customer') }}  
 
->>>>>>> 7967313 (update)

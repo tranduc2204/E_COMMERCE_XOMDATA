@@ -3,9 +3,5 @@ dbt_project:
   outputs:
     dev:
       type: duckdb
-<<<<<<< HEAD
-      path: ../database/sqlserver_to_duckdb.duckdb 
-=======
       path: ../database/sqlserver_to_duckdb.duckdb 
       schema: sqlserver_data
->>>>>>> 7967313 (update)
