@@ -1,0 +1,6 @@
+dlt
+dbt-core
+duckdb
+python-dotenv
+pymssql
+psycopg2-binary

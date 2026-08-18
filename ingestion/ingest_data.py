@@ -2,7 +2,6 @@ import os
 
 import dlt
 from dlt.sources.sql_database import sql_table
-from dlt.sources.incremental import incremental
 from dlt.sources.credentials import ConnectionStringCredentials
 from dotenv import load_dotenv
 
@@ -23,23 +22,11 @@ def load_tables():
         f"{DRIVER_NAME}://{USER_NAME}:{PASSWORD}@{HOST}:{PORT}/{DATABASE}"
     )
 
-    # Replace 'updated' with the actual timestamp column in your SQL Server table
-    # e.g., 'modified_date', 'last_modified', 'updated_at'
-    incremental_column = "updated"
-
     tables = [
-        sql_table(credentials=credentials, table="customer", schema="e_commerce").apply_hints(
-            incremental=incremental(incremental_column)
-        ),
-        sql_table(credentials=credentials, table="ecom_sales", schema="e_commerce").apply_hints(
-            incremental=incremental(incremental_column)
-        ),
-        sql_table(credentials=credentials, table="product", schema="e_commerce").apply_hints(
-            incremental=incremental(incremental_column)
-        ),
-        sql_table(credentials=credentials, table="region", schema="e_commerce").apply_hints(
-            incremental=incremental(incremental_column)
-        ),
+        sql_table(credentials=credentials, table="customer", schema="e_commerce"),
+        sql_table(credentials=credentials, table="ecom_sales", schema="e_commerce"),
+        sql_table(credentials=credentials, table="product", schema="e_commerce"),
+        sql_table(credentials=credentials, table="region", schema="e_commerce"),
     ]
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -52,7 +39,7 @@ def load_tables():
         dataset_name="sqlserver_data",
     )
 
-    load_info = pipeline.run(tables, write_disposition="append")
+    load_info = pipeline.run(tables, write_disposition="replace")
     print(load_info)
 
 if __name__ == '__main__':
